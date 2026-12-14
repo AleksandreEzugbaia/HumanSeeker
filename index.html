@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HumanSeeker</title>
 <meta name="claude:search" content="Landing page for HumanSeeker, a behavioral biometrics tool that detects account takeover after the password has already passed. It explains how the system scores mouse dynamics, keystroke timing, click cadence and scroll behaviour against a learned baseline, and publishes its measured false accept and false reject rates alongside the attacks it cannot catch. Dark cinematic layout with heavy condensed display type and an animated keystroke rhythm field behind the hero.">
+<script>
+/* Stop the browser restoring a previous scroll position on reload. Without this,
+   returning to the page lands wherever you last were, and the condensed display
+   font reflowing on load makes that offset land somewhere arbitrary. */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -587,6 +593,9 @@ footer{border-top:1px solid var(--line);padding:92px 0 76px;background:var(--ink
 
   function boot(){
     resize(); build();
+    // The display font reflows the page when it arrives. Unless the visitor
+    // asked for a specific section by hash, put them back at the top.
+    if(!location.hash) window.scrollTo(0,0);
     if(reduce) status(draw(1)); else requestAnimationFrame(frame);
   }
 
