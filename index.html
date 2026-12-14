@@ -4,249 +4,261 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HumanSeeker</title>
-<meta name="claude:search" content="Landing page for HumanSeeker, a behavioral biometrics tool that detects account takeover after a password has already passed. It explains how the system scores mouse dynamics, keystroke timing, click cadence and scroll behaviour against a learned baseline, and publishes its measured false accept and false reject rates alongside the attacks it does not catch. Dark technical layout with an animated keystroke rhythm strip in the hero and a results table.">
+<meta name="claude:search" content="Landing page for HumanSeeker, a behavioral biometrics tool that detects account takeover after the password has already passed. It explains how the system scores mouse dynamics, keystroke timing, click cadence and scroll behaviour against a learned baseline, and publishes its measured false accept and false reject rates alongside the attacks it cannot catch. Dark cinematic layout with heavy condensed display type and an animated keystroke rhythm field behind the hero.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-/* Single-theme dark instrument panel: one blue signal accent, risk colours reserved
-   for low/medium/high so they never read as decoration. Centre column, 1040px. */
+/* Instrument-room dark. One cold cyan signal; low/med/high stay semantic.
+   Condensed caps display over a washed behavioural-trace field. Column 1180px. */
 :root{
-  --ink:#0A0E14;
-  --surface:#121821;
-  --surface-2:#161E29;
-  --line:#222B36;
-  --line-bright:#2F3B49;
-  --text:#D8E0EA;
-  --muted:#7D8B9C;
-  --accent:#4C9FFF;
+  --ink:#070B10;
+  --ink-2:#0C121A;
+  --surface:#111924;
+  --surface-2:#161F2C;
+  --line:#1E2936;
+  --line-2:#2B3A4A;
+  --text:#E2E9F1;
+  --muted:#8295A8;
+  --accent:#36C8D8;
+  --accent-deep:#0C5C68;
   --low:#3FB950;
   --med:#D8A32A;
   --high:#F85149;
-  --display:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --display:"Oswald","Arial Narrow",system-ui,sans-serif;
+  --body:"Barlow","Segoe UI",system-ui,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
-  background:var(--ink);
-  color:var(--text);
-  font-family:var(--display);
-  font-size:17px;
-  line-height:1.6;
+  background:var(--ink);color:var(--text);
+  font-family:var(--body);font-size:17px;line-height:1.6;
   -webkit-font-smoothing:antialiased;
 }
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
-h1,h2,h3{text-wrap:balance;margin:0}
-.eyebrow{
-  font-family:var(--mono);font-size:12px;font-weight:500;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{margin:0;text-wrap:balance}
+
+.caps{
+  font-family:var(--display);text-transform:uppercase;
+  font-weight:700;letter-spacing:.005em;line-height:.93;
 }
+.eyebrow{
+  font-family:var(--display);font-size:13px;font-weight:500;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--accent);
+}
+
+/* qualifier strip */
+.strip{
+  background:var(--ink-2);border-bottom:1px solid var(--line);
+  font-size:13.5px;color:var(--muted);
+}
+.strip .wrap{display:flex;gap:18px;align-items:center;height:38px}
+.strip .spacer{flex:1}
+@media(max-width:700px){.strip .r{display:none}}
 
 /* nav */
-header{
-  position:sticky;top:0;z-index:20;
-  background:rgba(10,14,20,.86);
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-}
-.nav{display:flex;align-items:center;gap:28px;height:62px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:600;letter-spacing:-.01em}
-.brand:hover{text-decoration:none}
+header{background:var(--ink-2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.nav{display:flex;align-items:center;gap:34px;height:76px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .name{font-family:var(--display);font-size:25px;font-weight:600;letter-spacing:.012em}
 .nav .spacer{flex:1}
-.nav a.navlink{color:var(--muted);font-size:14.5px}
-.nav a.navlink:hover{color:var(--text);text-decoration:none}
-@media(max-width:720px){.nav a.navlink{display:none}}
+.nav .navlink{font-size:15.5px;color:var(--muted)}
+.nav .navlink:hover{color:var(--text)}
+.demo{
+  background:#fff;color:#0A0F16;font-family:var(--display);font-weight:600;
+  text-transform:uppercase;letter-spacing:.055em;font-size:14.5px;
+  padding:13px 24px;
+}
+.demo:hover{background:var(--accent);color:#06222a}
+@media(max-width:900px){.nav .navlink{display:none}}
 
 /* hero */
-.hero{padding:76px 0 8px}
-h1{
-  font-size:clamp(34px,5.4vw,58px);
-  line-height:1.04;
-  letter-spacing:-.033em;
-  font-weight:600;
-  margin:18px 0 0;
-  max-width:16ch;
+.hero{position:relative;overflow:hidden;background:var(--ink)}
+#field{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scrim{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(103deg, rgba(7,11,16,.97) 0%, rgba(7,11,16,.88) 42%, rgba(9,28,34,.62) 72%, rgba(10,38,45,.5) 100%),
+    linear-gradient(to bottom, rgba(7,11,16,.55) 0%, rgba(7,11,16,0) 26%, rgba(7,11,16,.9) 100%);
 }
-.lede{
-  font-size:clamp(17px,2vw,19.5px);
-  color:var(--muted);
-  max-width:60ch;
+.hero .wrap{position:relative;padding:92px 28px 86px}
+.hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:58px;align-items:end}
+@media(max-width:1000px){.hero-grid{grid-template-columns:1fr;gap:40px;align-items:start}}
+h1{
+  font-family:var(--display);text-transform:uppercase;font-weight:700;
+  font-size:clamp(42px,7.4vw,92px);line-height:.9;letter-spacing:-.004em;
   margin:22px 0 0;
 }
-.lede strong{color:var(--text);font-weight:500}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0}
-.btn{
-  display:inline-flex;align-items:center;gap:9px;
-  padding:11px 19px;border-radius:7px;
-  font-size:15px;font-weight:500;
-  border:1px solid var(--line-bright);
-  color:var(--text);
+.subhead{
+  font-family:var(--display);text-transform:uppercase;font-weight:600;
+  font-size:clamp(17px,2.3vw,27px);line-height:1.08;letter-spacing:.004em;
+  color:#93A6B8;margin:26px 0 0;max-width:19ch;
 }
-.btn:hover{text-decoration:none;border-color:var(--muted)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#06243f;font-weight:600}
-.btn.primary:hover{background:#6BB0FF;border-color:#6BB0FF}
+.hero-right p{font-size:18.5px;line-height:1.56;color:#B6C4D2;margin:0}
+.hero-right p strong{color:#fff;font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:30px 0 0}
+.btn-solid{
+  background:#fff;color:#0A0F16;font-family:var(--display);font-weight:600;
+  text-transform:uppercase;letter-spacing:.055em;font-size:15px;padding:16px 26px;
+  display:inline-flex;align-items:center;gap:11px;
+}
+.btn-solid:hover{background:var(--accent);color:#06222a}
+.btn-ghost{display:inline-flex;align-items:center;gap:13px;font-size:15.5px;color:#B6C4D2}
+.btn-ghost .circ{
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);
+  display:grid;place-items:center;flex:none;
+}
+.btn-ghost:hover{color:#fff}
+.btn-ghost:hover .circ{border-color:var(--accent)}
 
-/* rhythm panel */
-.panel{
-  margin:52px 0 0;
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:12px;
-  overflow:hidden;
+/* hero status chip */
+.chip{
+  position:relative;display:inline-flex;align-items:center;gap:11px;
+  margin:0 0 4px;padding:7px 14px;border:1px solid var(--line-2);
+  background:rgba(12,18,26,.72);
+  font-family:var(--display);font-size:12.5px;letter-spacing:.17em;text-transform:uppercase;
 }
-.panel-head{
-  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-  padding:13px 18px;border-bottom:1px solid var(--line);
-  background:var(--surface-2);
-}
-.panel-head .t{font-family:var(--mono);font-size:12.5px;color:var(--muted);letter-spacing:.04em}
-.panel-head .spacer{flex:1}
-.pill{
-  font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;
-  padding:4px 10px;border-radius:999px;border:1px solid currentColor;
-  transition:color .35s ease;
-}
-.readout{
-  font-family:var(--mono);font-size:12.5px;color:var(--muted);
-  font-variant-numeric:tabular-nums;
-}
-.readout b{color:var(--text);font-weight:600}
-canvas{display:block;width:100%;height:196px}
-.panel-foot{
-  padding:11px 18px;border-top:1px solid var(--line);
-  font-family:var(--mono);font-size:11.5px;color:var(--muted);
-}
+.chip .lamp{width:8px;height:8px;border-radius:50%;background:var(--low);transition:background .4s ease}
+.chip .z{color:var(--muted);letter-spacing:.06em;font-variant-numeric:tabular-nums}
 
 /* sections */
-section{padding:84px 0}
-section + section{border-top:1px solid var(--line)}
+section{padding:104px 0;border-top:1px solid var(--line)}
 h2{
-  font-size:clamp(25px,3.3vw,34px);
-  letter-spacing:-.025em;font-weight:600;line-height:1.14;
-  margin:14px 0 0;max-width:22ch;
+  font-family:var(--display);text-transform:uppercase;font-weight:700;
+  font-size:clamp(30px,4.4vw,56px);line-height:.94;letter-spacing:-.002em;
+  margin:20px 0 0;max-width:17ch;
 }
-.sec-lede{color:var(--muted);max-width:62ch;margin:18px 0 0}
+.sec-lede{color:var(--muted);max-width:60ch;margin:24px 0 0;font-size:17.5px}
 
-/* premise */
-.premise{
-  margin:34px 0 0;padding:26px 30px;
-  border-left:2px solid var(--accent);
-  background:var(--surface);
-  border-radius:0 10px 10px 0;
-  font-size:clamp(18px,2.2vw,21px);
-  line-height:1.5;letter-spacing:-.012em;
-  max-width:68ch;
+/* premise pull */
+.pull{
+  margin:44px 0 0;padding:34px 0 34px 34px;border-left:3px solid var(--accent);
+  font-family:var(--display);text-transform:uppercase;font-weight:500;
+  font-size:clamp(20px,2.8vw,33px);line-height:1.08;letter-spacing:.004em;
+  max-width:24ch;color:#DCE6F0;
 }
 
 /* steps */
-.steps{display:grid;gap:1px;margin:38px 0 0;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.step{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:22px 24px;background:var(--surface)}
-.step .n{font-family:var(--mono);font-size:12.5px;color:var(--accent);padding-top:3px;letter-spacing:.06em}
-.step h3{font-size:16.5px;font-weight:600;letter-spacing:-.008em}
-.step p{margin:6px 0 0;color:var(--muted);font-size:15.5px;max-width:64ch}
-.step code{font-family:var(--mono);font-size:13.5px;color:var(--text);background:var(--surface-2);padding:1px 5px;border-radius:4px}
-@media(max-width:560px){.step{grid-template-columns:1fr;gap:8px}}
+.steps{display:grid;gap:1px;margin:48px 0 0;background:var(--line);border:1px solid var(--line)}
+.step{display:grid;grid-template-columns:72px 1fr;gap:24px;padding:28px 30px;background:var(--surface)}
+.step .n{font-family:var(--display);font-size:30px;font-weight:600;color:var(--accent-deep);line-height:1}
+.step h3{font-family:var(--display);text-transform:uppercase;font-size:19px;font-weight:600;letter-spacing:.022em}
+.step p{margin:9px 0 0;color:var(--muted);font-size:16px;max-width:66ch}
+.step code{font-family:ui-monospace,Consolas,monospace;font-size:14px;color:var(--accent);background:var(--surface-2);padding:1px 6px}
+@media(max-width:600px){.step{grid-template-columns:1fr;gap:10px}}
 
-/* metric tiles */
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:36px 0 0}
-@media(max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}}
-.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
-.tile .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.tile .v{font-size:34px;font-weight:600;letter-spacing:-.03em;margin:8px 0 0;font-variant-numeric:tabular-nums}
-.tile .d{font-size:13.5px;color:var(--muted);margin:4px 0 0;line-height:1.4}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:48px 0 0;background:var(--line);border:1px solid var(--line)}
+@media(max-width:800px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{background:var(--surface);padding:28px 24px}
+.tile .k{font-family:var(--display);font-size:12.5px;letter-spacing:.21em;text-transform:uppercase;color:var(--muted)}
+.tile .v{font-family:var(--display);font-size:clamp(40px,5vw,58px);font-weight:700;line-height:1;margin:12px 0 0;font-variant-numeric:tabular-nums}
+.tile .d{font-size:14.5px;color:var(--muted);margin:10px 0 0;line-height:1.45}
 
 /* table */
-.tablewrap{margin:34px 0 0;border:1px solid var(--line);border-radius:10px;overflow-x:auto;background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:560px}
-caption{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
-th,td{text-align:left;padding:13px 20px;border-bottom:1px solid var(--line);font-size:15px}
-thead th{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.tablewrap{margin:44px 0 0;border:1px solid var(--line);overflow-x:auto;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:580px}
+caption{
+  text-align:left;padding:18px 24px;border-bottom:1px solid var(--line);background:var(--surface-2);
+  font-family:var(--display);font-size:12.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);
+}
+th,td{text-align:left;padding:16px 24px;border-bottom:1px solid var(--line);font-size:16px}
+thead th{font-family:var(--display);font-size:12px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);font-weight:500}
 tbody tr:last-child td{border-bottom:0}
-td.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:14.5px}
-td .sub{display:block;color:var(--muted);font-size:13.5px;margin-top:2px;max-width:46ch}
-tr.key td{background:rgba(76,159,255,.06)}
-tr.key td:first-child{box-shadow:inset 2px 0 0 var(--accent)}
+td.num{text-align:right;font-family:var(--display);font-weight:500;font-variant-numeric:tabular-nums;font-size:19px}
+td .sub{display:block;color:var(--muted);font-size:14.5px;margin-top:3px;max-width:48ch;line-height:1.45}
+tr.key td{background:rgba(54,200,216,.055)}
+tr.key td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 tr.out td{color:var(--muted)}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:9px;vertical-align:1px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:11px;vertical-align:1px}
 
-/* limitations */
-.notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:36px 0 0}
-@media(max-width:720px){.notes{grid-template-columns:1fr}}
-.note{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 24px}
-.note h3{font-size:15.5px;font-weight:600;display:flex;align-items:center;gap:9px}
-.note p{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.55}
-
-/* security list */
-.sec-list{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:36px 0 0;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-@media(max-width:720px){.sec-list{grid-template-columns:1fr}}
-.sec-item{background:var(--surface);padding:22px 24px}
-.sec-item h3{font-size:15.5px;font-weight:600}
-.sec-item p{margin:7px 0 0;color:var(--muted);font-size:15px;line-height:1.55}
-.sec-item code{font-family:var(--mono);font-size:13.5px;color:var(--text)}
+/* notes */
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:48px 0 0;background:var(--line);border:1px solid var(--line)}
+@media(max-width:760px){.notes{grid-template-columns:1fr}}
+.note{background:var(--surface);padding:28px 30px}
+.note h3{font-family:var(--display);text-transform:uppercase;font-size:17.5px;font-weight:600;letter-spacing:.022em;display:flex;align-items:center;gap:11px}
+.note p{margin:11px 0 0;color:var(--muted);font-size:15.5px;line-height:1.56}
 
 /* footer */
-footer{border-top:1px solid var(--line);padding:64px 0 72px}
-.foot-cta h2{max-width:26ch}
-.foot-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin:46px 0 0;padding-top:26px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:92px 0 76px;background:var(--ink-2)}
+.foot-meta{
+  display:flex;flex-wrap:wrap;gap:12px 32px;margin:56px 0 0;padding-top:30px;
+  border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);
+}
 .foot-meta .spacer{flex:1}
 
-@media (prefers-reduced-motion: reduce){
-  *{animation:none!important;transition:none!important}
-}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
+<div class="strip">
+  <div class="wrap">
+    <span>For security teams defending sessions that are already logged in</span>
+    <span class="spacer"></span>
+    <span class="r">Open source, MIT licensed</span>
+  </div>
+</div>
+
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top">
-      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-        <rect x="1" y="1" width="18" height="18" rx="5" fill="none" stroke="#2F3B49"></rect>
-        <rect x="5"  y="7"  width="2" height="6"  rx="1" fill="#4C9FFF"></rect>
-        <rect x="9"  y="5"  width="2" height="10" rx="1" fill="#4C9FFF"></rect>
-        <rect x="13" y="8"  width="2" height="4"  rx="1" fill="#F85149"></rect>
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="3"  y="9"  width="3" height="8"  fill="#36C8D8"></rect>
+        <rect x="9"  y="5"  width="3" height="16" fill="#36C8D8"></rect>
+        <rect x="15" y="11" width="3" height="4"  fill="#F85149"></rect>
+        <rect x="21" y="8"  width="3" height="10" fill="#1E2936"></rect>
       </svg>
-      HumanSeeker
+      <span class="name">HumanSeeker</span>
     </a>
     <div class="spacer"></div>
     <a class="navlink" href="#how">How it works</a>
     <a class="navlink" href="#results">Results</a>
     <a class="navlink" href="#limits">Limits</a>
     <a class="navlink" href="#security">Security</a>
-    <a class="navlink" href="https://github.com/AleksandreEzugbaia/HumanSeeker">GitHub</a>
+    <a class="demo" href="https://github.com/AleksandreEzugbaia/HumanSeeker">Read the source</a>
   </div>
 </header>
 
 <main id="top">
 
-  <div class="wrap hero">
-    <p class="eyebrow">Behavioral biometrics</p>
-    <h1>It tells you when it isn&rsquo;t really them.</h1>
-    <p class="lede">
-      The password was right. The session token was valid. The multi-factor prompt was approved.
-      <strong>None of that is identity.</strong>
-      HumanSeeker scores mouse dynamics, keystroke timing, click cadence and scroll behaviour against
-      a learned baseline, and flags the session when the person driving it stops matching the person who owns it.
-    </p>
-    <div class="cta">
-      <a class="btn primary" href="https://github.com/AleksandreEzugbaia/HumanSeeker">Read the source</a>
-      <a class="btn" href="#results">See the measured results</a>
-    </div>
-
-    <div class="panel">
-      <div class="panel-head">
-        <span class="t">session &middot; keystroke rhythm</span>
-        <span class="spacer"></span>
-        <span class="readout">deviation <b id="z">0.00</b>&sigma;</span>
-        <span class="pill" id="pill" style="color:var(--low)">LOW</span>
+  <div class="hero">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="scrim"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Behavioral biometrics</p>
+          <h1>It tells you<br>when it isn&rsquo;t<br>really them.</h1>
+          <p class="subhead">The password was right. The token was valid. The person wasn&rsquo;t.</p>
+        </div>
+        <div class="hero-right">
+          <div class="chip">
+            <span class="lamp" id="lamp"></span>
+            <span id="verdict">Low risk</span>
+            <span class="z">dev <b id="z">0.00</b>&sigma;</span>
+          </div>
+          <p>
+            Every stolen password and hijacked session token produces a login your front door accepts.
+            HumanSeeker scores how the session is actually being driven, against a baseline learned from
+            the real account holder. <strong>It keeps checking after the login is over.</strong>
+          </p>
+          <div class="hero-cta">
+            <a class="btn-solid" href="#results">See the measured results &rarr;</a>
+            <a class="btn-ghost" href="#premise">
+              <span class="circ">
+                <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M8 2v11M3.5 9l4.5 4.5L12.5 9" fill="none" stroke="currentColor" stroke-width="1.6"></path>
+                </svg>
+              </span>
+              Read the story
+            </a>
+          </div>
+        </div>
       </div>
-      <canvas id="rhythm" aria-label="Two rows of keystroke timing marks. The upper row is the learned baseline for the account. The lower row is the session being scored; partway through, its rhythm stops matching the baseline and the marks shift from green to red as the deviation score rises."></canvas>
-      <div class="panel-foot">upper lane &mdash; learned baseline &nbsp;&middot;&nbsp; lower lane &mdash; live session &nbsp;&middot;&nbsp; bar width is key dwell, gap is flight time</div>
     </div>
   </div>
 
@@ -254,15 +266,12 @@ footer{border-top:1px solid var(--line);padding:64px 0 72px}
     <div class="wrap">
       <p class="eyebrow">The premise</p>
       <h2>Credentials prove possession. Behaviour proves identity.</h2>
-      <div class="premise">
-        Even with the right password and a valid session token, an attacker does not type, move the mouse,
-        click or scroll the way the real user does.
-      </div>
+      <p class="pull">Even with the right password, an attacker does not type, move, click or scroll the way the real user does.</p>
       <p class="sec-lede">
-        Credential theft and session-token theft are the ordinary way into an account now, and both of them
-        produce a login that every front-door check accepts. Whatever happens next happens inside a trusted
-        session. HumanSeeker treats behavioural signature as a continuous soft factor that keeps checking
-        after the front door has already said yes.
+        Credential theft and session-token theft are the ordinary way into an account now, and both produce a
+        session that every front-door check waves through. Whatever happens next happens inside a trusted
+        session, where almost nothing is still watching. HumanSeeker treats behavioural signature as a
+        continuous soft factor that keeps asking the question the login already stopped asking.
       </p>
     </div>
   </section>
@@ -276,16 +285,16 @@ footer{border-top:1px solid var(--line);padding:64px 0 72px}
           <div class="n">01</div>
           <div>
             <h3>Capture in the browser</h3>
-            <p>A tracker records mouse velocity, keystroke dwell and flight time, click patterns and scroll
-            behaviour. Key <em>content</em> is never captured, only timing and a non-content key category.</p>
+            <p>Mouse velocity, keystroke dwell and flight time, click patterns and scroll behaviour.
+            Key <em>content</em> is never recorded, only timing and a non-content key category.</p>
           </div>
         </div>
         <div class="step">
           <div class="n">02</div>
           <div>
             <h3>Learn a baseline</h3>
-            <p>The first three sessions build a per-user behavioural profile using exponential moving averages,
-            so the profile keeps tracking the person as their habits drift.</p>
+            <p>The first three sessions build a per-user profile using exponential moving averages, so the
+            profile keeps tracking the person as their habits drift over months.</p>
           </div>
         </div>
         <div class="step">
@@ -300,16 +309,16 @@ footer{border-top:1px solid var(--line);padding:64px 0 72px}
           <div class="n">04</div>
           <div>
             <h3>Classify the risk</h3>
-            <p>A weighted multi-signal engine returns <code>low</code>, <code>medium</code> or <code>high</code>
-            with a confidence between 0 and 1.</p>
+            <p>A weighted multi-signal engine returns <code>low</code>, <code>medium</code> or
+            <code>high</code> with a confidence between 0 and 1.</p>
           </div>
         </div>
         <div class="step">
           <div class="n">05</div>
           <div>
             <h3>Emit an event</h3>
-            <p>Every classification appends a JSON Lines record with an ISO-8601 UTC timestamp, ready to ship
-            to Splunk, Elastic, Datadog or any log pipeline you already run.</p>
+            <p>Every classification appends a JSON Lines record with an ISO-8601 UTC timestamp, ready for
+            Splunk, Elastic, Datadog or whatever pipeline you already run.</p>
           </div>
         </div>
       </div>
@@ -319,30 +328,22 @@ footer{border-top:1px solid var(--line);padding:64px 0 72px}
   <section id="results">
     <div class="wrap">
       <p class="eyebrow">Measured, not asserted</p>
-      <h2>The numbers, including the ones that are inconvenient.</h2>
+      <h2>The numbers, including the inconvenient ones.</h2>
       <p class="sec-lede">
         60 users, 720 genuine sessions and 1,440 in-scope attack sessions, run through the real pipeline at
         default sensitivity. Accuracy is deliberately not reported: attacks are rare, so a detector that flags
-        nothing scores about 99% accurate and catches nothing.
+        nothing scores about 99% accurate and catches nothing at all.
       </p>
 
       <div class="tiles">
-        <div class="tile">
-          <div class="k">FAR</div><div class="v">6.9%</div>
-          <div class="d">Attack sessions scored low. Each one is a takeover nobody saw.</div>
-        </div>
-        <div class="tile">
-          <div class="k">FRR</div><div class="v">5.8%</div>
-          <div class="d">Genuine sessions flagged. Too many and people learn to dismiss alerts.</div>
-        </div>
-        <div class="tile">
-          <div class="k">EER</div><div class="v">6.1%</div>
-          <div class="d">Where the two cross. The single number that compares systems.</div>
-        </div>
-        <div class="tile">
-          <div class="k">AUC</div><div class="v">0.986</div>
-          <div class="d">How separable genuine and attack sessions are at all.</div>
-        </div>
+        <div class="tile"><div class="k">FAR</div><div class="v">6.9%</div>
+          <div class="d">Attack sessions scored low. Each one is a takeover nobody saw.</div></div>
+        <div class="tile"><div class="k">FRR</div><div class="v">5.8%</div>
+          <div class="d">Genuine sessions flagged. Too many and people learn to ignore alerts.</div></div>
+        <div class="tile"><div class="k">EER</div><div class="v">6.1%</div>
+          <div class="d">Where the two cross. The single number that compares systems.</div></div>
+        <div class="tile"><div class="k">AUC</div><div class="v">0.986</div>
+          <div class="d">How separable genuine and attack sessions are at all.</div></div>
       </div>
 
       <div class="tablewrap">
@@ -389,25 +390,25 @@ footer{border-top:1px solid var(--line);padding:64px 0 72px}
       <h2>What it does not catch, written down on purpose.</h2>
       <p class="sec-lede">
         A security product that only publishes its wins is asking you to take the rest on faith.
-        These are the four things you should weigh before trusting any number above.
+        These are the four things to weigh before trusting any number above.
       </p>
       <div class="notes">
         <div class="note">
           <h3><span class="dot" style="background:var(--high)"></span>Replay is unsolvable here</h3>
-          <p>A replayed session is behaviourally identical to the real user, because it is the real user&rsquo;s
-          behaviour. No behaviour-only detector can separate them, and this one does not. That needs session
-          binding &mdash; nonces, timestamps, transport-layer protection &mdash; not a better classifier.</p>
+          <p>A replayed session is behaviourally identical to the real user, because it is the real
+          user&rsquo;s behaviour. No behaviour-only detector can separate them and this one does not.
+          That needs session binding, not a better classifier.</p>
         </div>
         <div class="note">
           <h3><span class="dot" style="background:var(--med)"></span>A patient mimic gets through</h3>
-          <p>An attacker who studies the target&rsquo;s averages and reproduces them succeeds about 24% of the
-          time. It mostly fails because it copies the mean and not the variance &mdash; matching someone&rsquo;s
-          average typing speed is easy, matching their inconsistency is not.</p>
+          <p>An attacker who studies the target&rsquo;s averages succeeds about 24% of the time. It mostly
+          fails because it copies the mean and not the variance. Matching someone&rsquo;s average typing
+          speed is easy; matching their inconsistency is not.</p>
         </div>
         <div class="note">
           <h3><span class="dot" style="background:var(--muted)"></span>The sessions are synthetic</h3>
-          <p>Profiles are drawn from plausible distributions, not recorded from real people. Real behaviour is
-          messier and real performance will be worse. Treat these figures as an upper bound. Validating against
+          <p>Profiles are drawn from plausible distributions, not recorded from real people. Real behaviour
+          is messier and real performance will be worse. Treat these as an upper bound. Validating against
           the CMU keystroke and Balabit mouse datasets is the next step.</p>
         </div>
         <div class="note">
@@ -424,26 +425,26 @@ footer{border-top:1px solid var(--line);padding:64px 0 72px}
     <div class="wrap">
       <p class="eyebrow">Security and privacy</p>
       <h2>A monitoring tool is only worth running if it is not the new problem.</h2>
-      <div class="sec-list">
-        <div class="sec-item">
+      <div class="notes">
+        <div class="note">
           <h3>No keystroke content, ever</h3>
           <p>Only timing and a non-content key category are recorded. The system can tell you how someone
-          types without ever learning what they typed. That is a design decision, not a setting.</p>
+          types without ever learning what they typed. A design decision, not a setting.</p>
         </div>
-        <div class="sec-item">
+        <div class="note">
           <h3>Loopback only</h3>
-          <p>The server binds to <code>127.0.0.1</code> and the application makes no outbound network calls.
-          It is deployable on an air-gapped machine.</p>
+          <p>The server binds to 127.0.0.1 and the application makes no outbound network calls at all.
+          Deployable on an air-gapped machine.</p>
         </div>
-        <div class="sec-item">
+        <div class="note">
           <h3>Validated on every request</h3>
-          <p>Strict charset on identifiers, length caps, list-size caps and type checks. Rejections are
-          written to their own log. Per-user rate limiting at 30 requests per 60 seconds.</p>
+          <p>Strict charset on identifiers, length caps, list-size caps and type checks. Rejections go to
+          their own log. Per-user rate limiting at 30 requests per 60 seconds.</p>
         </div>
-        <div class="sec-item">
+        <div class="note">
           <h3>Hardened responses</h3>
-          <p>Content-Security-Policy, <code>X-Frame-Options: DENY</code>, <code>nosniff</code>,
-          Referrer-Policy, Permissions-Policy and Cross-Origin-Opener-Policy on every response.</p>
+          <p>Content-Security-Policy, X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy
+          and Cross-Origin-Opener-Policy on every response.</p>
         </div>
       </div>
     </div>
@@ -452,15 +453,15 @@ footer{border-top:1px solid var(--line);padding:64px 0 72px}
 </main>
 
 <footer>
-  <div class="wrap foot-cta">
+  <div class="wrap">
     <p class="eyebrow">Open source, MIT</p>
     <h2>Read the code, run the evaluation, disagree with the numbers.</h2>
     <p class="sec-lede">
       The detection pipeline, the threat model and the full evaluation methodology are public.
-      Reproduce the figures on this page with one command.
+      Every figure on this page reproduces with one command.
     </p>
-    <div class="cta">
-      <a class="btn primary" href="https://github.com/AleksandreEzugbaia/HumanSeeker">github.com/AleksandreEzugbaia/HumanSeeker</a>
+    <div class="hero-cta">
+      <a class="btn-solid" href="https://github.com/AleksandreEzugbaia/HumanSeeker">View on GitHub &rarr;</a>
     </div>
     <div class="foot-meta">
       <span>HumanSeeker</span>
@@ -473,119 +474,114 @@ footer{border-top:1px solid var(--line);padding:64px 0 72px}
 
 <script>
 (function(){
-  var cv = document.getElementById('rhythm');
+  var cv = document.getElementById('field');
   if(!cv) return;
   var ctx = cv.getContext('2d');
-  var pill = document.getElementById('pill');
+  var lamp = document.getElementById('lamp');
+  var verdict = document.getElementById('verdict');
   var zOut = document.getElementById('z');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // deterministic pseudo-random so the composition is designed, not accidental
-  function rng(seed){ return function(){ seed = (seed*1664525 + 1013904223) % 4294967296; return seed/4294967296; }; }
-
-  var COL = { low:'#3FB950', med:'#D8A32A', high:'#F85149', base:'#36506E', grid:'#1B2430' };
-  var keys = [], W = 0, H = 0, total = 0;
+  function rng(s){ return function(){ s = (s*1664525 + 1013904223) % 4294967296; return s/4294967296; }; }
+  var COL = { low:'#3FB950', med:'#D8A32A', high:'#F85149', base:'#1C3A44' };
+  var lanes = [], W = 0, H = 0, span = 0;
+  var LANES = 7;
 
   function build(){
-    var r = rng(20260614);
-    keys = [];
-    var x = 0, i = 0;
-    // baseline: steady dwell ~9px, flight ~20px. session matches until i=11, then drifts.
-    while(x < 4000 && i < 64){
-      var bD = 8 + r()*3.4;
-      var bF = 17 + r()*6;
-      var drift = i < 11 ? 0 : Math.min(1,(i-11)/13);
-      var sD = bD + drift*(r()*11 - 2.5);
-      var sF = bF + drift*(r()*26 - 5);
-      sD = Math.max(3,sD); sF = Math.max(5,sF);
-      keys.push({ x:x, bD:bD, sD:sD, drift:drift });
-      x += Math.max(bD,sD) + (bF+sF)/2;
-      i++;
+    lanes = []; span = 0;
+    for(var L=0; L<LANES; L++){
+      var r = rng(70913 + L*4871);
+      var row = [], x = r()*120;
+      while(x < 2600){
+        var d = 7 + r()*4;
+        var at = x / 2600;
+        var drift = at < .46 ? 0 : Math.min(1, (at-.46)/.42);
+        row.push({ x:x, d:d, s:Math.max(3, d + drift*(r()*10-2)), drift:drift });
+        x += d + 15 + r()*16 + drift*r()*22;
+      }
+      lanes.push(row);
+      if(x > span) span = x;
     }
-    total = x;
   }
 
-  function colFor(d){ return d < .22 ? COL.low : d < .62 ? COL.med : COL.high; }
+  function colFor(d){ return d < .24 ? COL.low : d < .62 ? COL.med : COL.high; }
 
   function resize(){
     var dpr = Math.min(window.devicePixelRatio||1, 2);
     W = cv.clientWidth; H = cv.clientHeight;
+    if(!W || !H) return;
     cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
   }
 
-  function draw(progress){
+  function draw(p){
+    if(!W || !H) return 0;
     ctx.clearRect(0,0,W,H);
-    var padX = 22;
-    var usable = W - padX*2;
-    var scale = usable / total;
-    var yB = H*0.33, yS = H*0.72, half = 17;
-    var head = padX + usable*progress;
+    var scale = W / span * 1.06;
+    var gap = H / (LANES + 1);
+    var head = W * p;
+    var maxD = 0, bh = Math.max(7, gap*0.30);
 
-    // lane guides
-    ctx.strokeStyle = COL.grid; ctx.lineWidth = 1;
-    [yB,yS].forEach(function(y){
-      ctx.beginPath(); ctx.moveTo(padX,y+0.5); ctx.lineTo(W-padX,y+0.5); ctx.stroke();
-    });
-
-    var maxD = 0;
-    for(var i=0;i<keys.length;i++){
-      var k = keys[i];
-      var px = padX + k.x*scale;
-      if(px > W-padX) break;
-
-      // baseline lane, always drawn
-      ctx.fillStyle = COL.base;
-      ctx.fillRect(px, yB-half, Math.max(2,k.bD*scale*1.5), half*2);
-
-      // session lane, revealed by the playhead
-      if(px <= head){
-        ctx.fillStyle = colFor(k.drift);
-        ctx.globalAlpha = 0.95;
-        ctx.fillRect(px, yS-half, Math.max(2,k.sD*scale*1.5), half*2);
-        ctx.globalAlpha = 1;
-        if(k.drift > maxD) maxD = k.drift;
+    for(var L=0; L<LANES; L++){
+      var y = gap*(L+1);
+      var row = lanes[L];
+      var fade = 0.30 + 0.62*(1 - Math.abs(L - (LANES-1)/2)/((LANES-1)/2));
+      for(var i=0;i<row.length;i++){
+        var k = row[i], px = k.x*scale;
+        if(px > W) break;
+        if(px <= head){
+          ctx.globalAlpha = fade*0.92;
+          ctx.fillStyle = colFor(k.drift);
+          ctx.fillRect(px, y-bh/2, Math.max(2,k.s*scale), bh);
+          if(k.drift > maxD) maxD = k.drift;
+        } else {
+          ctx.globalAlpha = fade*0.34;
+          ctx.fillStyle = COL.base;
+          ctx.fillRect(px, y-bh/2, Math.max(2,k.d*scale), bh);
+        }
       }
     }
+    ctx.globalAlpha = 1;
 
-    // playhead
-    if(progress < 1){
-      ctx.strokeStyle = 'rgba(216,224,234,.30)'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(head,8); ctx.lineTo(head,H-8); ctx.stroke();
+    if(p < 1){
+      var g = ctx.createLinearGradient(head-70,0,head,0);
+      g.addColorStop(0,'rgba(54,200,216,0)');
+      g.addColorStop(1,'rgba(54,200,216,.42)');
+      ctx.fillStyle = g; ctx.fillRect(head-70,0,70,H);
+      ctx.fillStyle = 'rgba(54,200,216,.55)'; ctx.fillRect(head,0,1,H);
     }
     return maxD;
   }
 
-  function setStatus(d){
-    var z = (d*3.6).toFixed(2);
-    zOut.textContent = z;
-    var label = d < .22 ? 'LOW' : d < .62 ? 'MEDIUM' : 'HIGH';
-    var c = d < .22 ? 'var(--low)' : d < .62 ? 'var(--med)' : 'var(--high)';
-    if(pill.textContent !== label){ pill.textContent = label; pill.style.color = c; }
+  function status(d){
+    zOut.textContent = (d*3.6).toFixed(2);
+    var label = d < .24 ? 'Low risk' : d < .62 ? 'Medium risk' : 'High risk';
+    if(verdict.textContent !== label){
+      verdict.textContent = label;
+      lamp.style.background = colFor(d);
+    }
   }
 
-  var start = null, CYCLE = 5200, HOLD = 2300;
+  var t0 = null, RUN = 7200, HOLD = 2600;
   function frame(ts){
-    if(start === null) start = ts;
-    var t = (ts - start) % (CYCLE + HOLD);
-    var p = t < CYCLE ? t/CYCLE : 1;
-    setStatus(draw(p));
+    if(t0 === null) t0 = ts;
+    var t = (ts - t0) % (RUN + HOLD);
+    status(draw(t < RUN ? t/RUN : 1));
     requestAnimationFrame(frame);
   }
 
   function boot(){
     resize(); build();
-    if(reduce){ setStatus(draw(1)); }
-    else { requestAnimationFrame(frame); }
+    if(reduce) status(draw(1)); else requestAnimationFrame(frame);
   }
 
   var rt;
   window.addEventListener('resize', function(){
     clearTimeout(rt);
-    rt = setTimeout(function(){ resize(); if(reduce) setStatus(draw(1)); }, 140);
+    rt = setTimeout(function(){ resize(); if(reduce) status(draw(1)); }, 150);
   });
 
-  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(boot); } else { boot(); }
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(boot); else boot();
 })();
 </script>
 
