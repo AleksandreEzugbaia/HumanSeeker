@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HumanSeeker</title>
 <meta name="claude:search" content="Landing page for HumanSeeker, a behavioral biometrics tool that detects account takeover after the password has already passed. It explains how the system scores mouse dynamics, keystroke timing, click cadence and scroll behaviour against a learned baseline, and publishes its measured false accept and false reject rates alongside the attacks it cannot catch. Dark cinematic layout with heavy condensed display type and an animated keystroke rhythm field behind the hero.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#070B10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -189,6 +193,9 @@ footer{border-top:1px solid var(--line);padding:92px 0 76px;background:var(--ink
   border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);
 }
 .foot-meta .spacer{flex:1}
+.foot-meta .ul,.legal .ul{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.foot-meta .ul:hover,.legal .ul:hover{color:var(--accent)}
+.legal{margin:20px 0 0;max-width:86ch;font-size:13.5px;line-height:1.62;color:#5E7083}
 
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -464,11 +471,19 @@ footer{border-top:1px solid var(--line);padding:92px 0 76px;background:var(--ink
       <a class="btn-solid" href="https://github.com/AleksandreEzugbaia/HumanSeeker">View on GitHub &rarr;</a>
     </div>
     <div class="foot-meta">
-      <span>HumanSeeker</span>
+      <span>&copy; 2026 Aleksandre Ezugbaia</span>
       <span class="spacer"></span>
-      <span>Behavioral biometrics for account takeover detection</span>
-      <span>MIT licensed</span>
+      <span>Source released under the <a class="ul" href="https://github.com/AleksandreEzugbaia/HumanSeeker/blob/master/LICENSE">MIT License</a></span>
     </div>
+    <p class="legal">
+      This site sets no cookies, runs no analytics and collects no data about you. It is a single static
+      page served from GitHub Pages. HumanSeeker itself stores behavioural data only on the machine it runs
+      on and makes no outbound network calls.
+      Detection figures published here come from the evaluation described in
+      <a class="ul" href="https://github.com/AleksandreEzugbaia/HumanSeeker/blob/master/EVALUATION.md">EVALUATION.md</a>,
+      measured against synthetic sessions. They are an upper bound on performance, not a warranty of
+      results in production. The software is provided as is, without warranty of any kind.
+    </p>
   </div>
 </footer>
 
