@@ -135,7 +135,7 @@ h1{
 .chip .z{color:var(--muted);letter-spacing:.06em;font-variant-numeric:tabular-nums}
 
 /* sections */
-section{padding:104px 0;border-top:1px solid var(--line)}
+section{padding:104px 0;border-top:1px solid var(--line);scroll-margin-top:76px}
 h2{
   font-family:var(--display);text-transform:uppercase;font-weight:700;
   font-size:clamp(30px,4.4vw,56px);line-height:.94;letter-spacing:-.002em;
@@ -494,6 +494,25 @@ footer{border-top:1px solid var(--line);padding:92px 0 76px;background:var(--ink
 </footer>
 
 <script>
+/* In-page links scroll without writing a #hash into the address bar. Otherwise one
+   click leaves the hash there and every later reload reopens at that section. A hash
+   someone arrives with still works, so shared section links are unaffected. */
+(function(){
+  var smooth = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(!id) return;
+    var el = document.getElementById(id);
+    if(!el) return;
+    e.preventDefault();
+    var behavior = smooth ? 'smooth' : 'auto';
+    if(id === 'top') window.scrollTo({ top:0, behavior:behavior });
+    else el.scrollIntoView({ behavior:behavior, block:'start' });
+  });
+})();
+
 (function(){
   var cv = document.getElementById('field');
   if(!cv) return;
