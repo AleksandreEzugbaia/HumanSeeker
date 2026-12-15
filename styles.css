@@ -225,3 +225,25 @@ footer{border-top:1px solid var(--line);padding:84px 0 70px;background:var(--ink
 .legal .ul:hover{color:var(--accent)}
 
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- figures ---------- */
+.fig{margin:48px 0 0;border:1px solid var(--line);background:var(--surface)}
+.fig figcaption{
+  padding:17px 24px;border-bottom:1px solid var(--line);background:var(--surface-2);
+  font-family:var(--display);font-size:12.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);
+}
+.fig .plot{padding:26px 22px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:520px}
+.fig .foot{padding:0 24px 22px;color:var(--faint);font-size:13.5px;line-height:1.55;max-width:84ch}
+.fig .foot b{color:var(--muted);font-weight:600}
+.fig .key{display:flex;flex-wrap:wrap;gap:10px 26px;padding:0 24px 20px;font-size:13.5px;color:var(--muted)}
+.fig .key span{display:flex;align-items:center;gap:9px}
+.fig .key i{width:11px;height:11px;border-radius:2px;flex:none}
+
+svg .lbl{font-family:"Barlow",system-ui,sans-serif;font-size:14px;fill:#B6C4D2}
+svg .lbl-s{font-family:"Barlow",system-ui,sans-serif;font-size:12.5px;fill:#8295A8}
+svg .val{font-family:"Oswald",sans-serif;font-size:16px;font-weight:600;fill:#E2E9F1}
+svg .ax{font-family:"Barlow",system-ui,sans-serif;font-size:12px;fill:#5E7083}
+svg .node{font-family:"Oswald",sans-serif;font-size:14.5px;font-weight:500;fill:#E2E9F1;letter-spacing:.02em}
+svg .grid{stroke:#1E2936;stroke-width:1}
+svg .bound{stroke:#2B3A4A;stroke-width:1;stroke-dasharray:5 5;fill:none}

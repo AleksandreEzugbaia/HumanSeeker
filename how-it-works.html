@@ -86,6 +86,32 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
           <p>Every classification appends a JSON Lines record with an ISO-8601 UTC timestamp to a local
           log, ready for Splunk, Elastic, Datadog or whatever pipeline is already running.</p></div></div>
       </div>
+      <figure class="fig"><figcaption>Where each stage runs</figcaption><div class="plot"><svg viewBox="0 0 760 286" role="img" aria-label="Architecture. A browser tracker posts telemetry over loopback to a local backend that builds a baseline, scores deviation and classifies risk, then writes a JSON Lines log. Everything stays on one machine.">
+<rect class="bound" x="16" y="40" width="728" height="206" rx="2"/>
+<text class="lbl-s" x="30" y="30">ONE MACHINE &mdash; no outbound network calls, nothing leaves the host</text>
+<rect x="40" y="96" width="158" height="70" fill="#161F2C" stroke="#2B3A4A" stroke-width="1"/>
+<text class="node" x="119.0" y="122" text-anchor="middle">Browser</text>
+<text class="lbl-s" x="119.0" y="141" text-anchor="middle">tracker.js</text>
+<line x1="198" y1="131" x2="244" y2="131" stroke="#2B3A4A" stroke-width="1.4"/>
+<path d="M244 126.5 L252 131 L244 135.5Z" fill="#2B3A4A"/>
+<text class="lbl-s" x="225.0" y="119" text-anchor="middle">loopback</text>
+<rect x="252" y="74" width="256" height="148" fill="#161F2C" stroke="#36C8D8" stroke-width="1"/>
+<text class="node" x="380.0" y="153.0" text-anchor="middle">Local backend</text>
+<text class="lbl-s" x="380" y="96" text-anchor="middle">127.0.0.1</text>
+<rect x="268" y="116" width="224" height="24" fill="#0C121A" stroke="#1E2936"/>
+<text class="lbl-s" x="380" y="132" text-anchor="middle">baseline &mdash; moving average</text>
+<rect x="268" y="148" width="224" height="24" fill="#0C121A" stroke="#1E2936"/>
+<text class="lbl-s" x="380" y="164" text-anchor="middle">scorer &mdash; z-score, 8 features</text>
+<rect x="268" y="180" width="224" height="24" fill="#0C121A" stroke="#1E2936"/>
+<text class="lbl-s" x="380" y="196" text-anchor="middle">classifier &mdash; weighted</text>
+<line x1="508" y1="131" x2="554" y2="131" stroke="#2B3A4A" stroke-width="1.4"/>
+<path d="M554 126.5 L562 131 L554 135.5Z" fill="#2B3A4A"/>
+<text class="lbl-s" x="535.0" y="119" text-anchor="middle">verdict</text>
+<rect x="562" y="96" width="156" height="70" fill="#161F2C" stroke="#2B3A4A" stroke-width="1"/>
+<text class="node" x="640.0" y="122" text-anchor="middle">JSONL log</text>
+<text class="lbl-s" x="640.0" y="141" text-anchor="middle">SIEM ready</text>
+<text class="lbl-s" x="119" y="192" text-anchor="middle">timing only, never key content</text>
+</svg></div><p class="foot">The browser tracker posts to a backend bound to <b>127.0.0.1</b>. Baselines, scores and logs are written locally and the application makes no outbound calls, so the whole pipeline runs on an air-gapped machine without modification.</p></figure>
     </div>
   </section>
 
@@ -107,6 +133,34 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
         <div class="tile"><div class="k">AUC</div><div class="v">0.986</div>
           <div class="d">How separable genuine and attack sessions are at all.</div></div>
       </div>
+
+      <figure class="fig"><figcaption>Detection rate by attack class &middot; n = 360 each</figcaption><div class="plot"><svg viewBox="0 0 760 318" role="img" aria-label="Detection rate by attack class. Bots 100 percent, impostor 96.1 percent, statistical mimic 76.1 percent, session replay 0 percent.">
+<line class="grid" x1="252.0" y1="28" x2="252.0" y2="284"/>
+<text class="ax" x="252.0" y="20" text-anchor="middle">0%</text>
+<line class="grid" x1="368.5" y1="28" x2="368.5" y2="284"/>
+<text class="ax" x="368.5" y="20" text-anchor="middle">25%</text>
+<line class="grid" x1="485.0" y1="28" x2="485.0" y2="284"/>
+<text class="ax" x="485.0" y="20" text-anchor="middle">50%</text>
+<line class="grid" x1="601.5" y1="28" x2="601.5" y2="284"/>
+<text class="ax" x="601.5" y="20" text-anchor="middle">75%</text>
+<line class="grid" x1="718.0" y1="28" x2="718.0" y2="284"/>
+<text class="ax" x="718.0" y="20" text-anchor="middle">100%</text>
+<text class="lbl" x="236" y="62" text-anchor="end">Bot &mdash; regular timing</text>
+<rect x="252" y="44" width="466.0" height="26" fill="#3FB950" opacity=".85"/>
+<text class="val" x="729.0" y="63">100.0%</text>
+<text class="lbl" x="236" y="114" text-anchor="end">Bot &mdash; jittered</text>
+<rect x="252" y="96" width="466.0" height="26" fill="#3FB950" opacity=".85"/>
+<text class="val" x="729.0" y="115">100.0%</text>
+<text class="lbl" x="236" y="166" text-anchor="end">Impostor &mdash; real person</text>
+<rect x="252" y="148" width="447.8" height="26" fill="#3FB950" opacity=".85"/>
+<text class="val" x="710.8" y="167">96.1%</text>
+<text class="lbl" x="236" y="218" text-anchor="end">Statistical mimic</text>
+<rect x="252" y="200" width="354.6" height="26" fill="#D8A32A" opacity=".85"/>
+<text class="val" x="617.6" y="219">76.1%</text>
+<text class="lbl" x="236" y="270" text-anchor="end">Session replay</text>
+<rect x="252" y="252" width="3" height="26" fill="#F85149"/>
+<text class="val" x="265" y="271" fill="#F85149">0.0%</text>
+</svg></div><div class="key"><span><i style="background:#3FB950"></i>Reliably caught</span><span><i style="background:#D8A32A"></i>Partly caught</span><span><i style="background:#F85149"></i>Not caught</span></div><p class="foot">Impostor is the bar that matters, because a different real person holding working credentials is what an account takeover actually looks like. Replay sits at zero and is excluded from the headline rates rather than quietly dropped.</p></figure>
 
       <div class="tablewrap">
         <table>
@@ -161,6 +215,44 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
           essentially everything. That is not detection, it is an alarm that is always on. Nobody knew
           until there was something to measure with.</p></div>
       </div>
+      <figure class="fig"><figcaption>Sensitivity sweep &middot; same population, all four shipped settings</figcaption><div class="plot"><svg viewBox="0 0 760 372" role="img" aria-label="False accept and false reject rate across four sensitivity settings. Only medium keeps both low; low misses 39.5 percent of attacks and max flags 99.5 percent of genuine sessions.">
+<line class="grid" x1="62" y1="292.0" x2="738" y2="292.0"/>
+<text class="ax" x="54" y="296.0" text-anchor="end">0%</text>
+<line class="grid" x1="62" y1="232.0" x2="738" y2="232.0"/>
+<text class="ax" x="54" y="236.0" text-anchor="end">25%</text>
+<line class="grid" x1="62" y1="172.0" x2="738" y2="172.0"/>
+<text class="ax" x="54" y="176.0" text-anchor="end">50%</text>
+<line class="grid" x1="62" y1="112.0" x2="738" y2="112.0"/>
+<text class="ax" x="54" y="116.0" text-anchor="end">75%</text>
+<line class="grid" x1="62" y1="52.0" x2="738" y2="52.0"/>
+<text class="ax" x="54" y="56.0" text-anchor="end">100%</text>
+<rect x="103.5" y="197.2" width="46" height="94.8" fill="#F85149" opacity=".85"/>
+<text class="val" x="126.5" y="188.2" text-anchor="middle" font-size="14">39.5</text>
+<rect x="161.5" y="290" width="46" height="2" fill="#D8A32A"/>
+<text class="val" x="184.5" y="283.0" text-anchor="middle" font-size="14">0.0</text>
+<text class="node" x="155.5" y="318" text-anchor="middle" fill="#8295A8">low</text>
+<text class="lbl-s" x="155.5" y="338" text-anchor="middle">Misses two attacks in five</text>
+<rect x="243.0" y="38" width="151.0" height="308" fill="#36C8D8" opacity=".055"/>
+<rect x="266.5" y="275.2" width="46" height="16.8" fill="#F85149" opacity=".85"/>
+<text class="val" x="289.5" y="266.2" text-anchor="middle" font-size="14">7.0</text>
+<rect x="324.5" y="277.1" width="46" height="14.9" fill="#D8A32A" opacity=".85"/>
+<text class="val" x="347.5" y="268.1" text-anchor="middle" font-size="14">6.2</text>
+<text class="node" x="318.5" y="318" text-anchor="middle" fill="#E2E9F1">medium</text>
+<text class="lbl-s" x="318.5" y="338" text-anchor="middle">The only usable setting</text>
+<rect x="429.5" y="290" width="46" height="2" fill="#F85149"/>
+<text class="val" x="452.5" y="282.8" text-anchor="middle" font-size="14">0.1</text>
+<rect x="487.5" y="151.6" width="46" height="140.4" fill="#D8A32A" opacity=".85"/>
+<text class="val" x="510.5" y="142.6" text-anchor="middle" font-size="14">58.5</text>
+<text class="node" x="481.5" y="318" text-anchor="middle" fill="#8295A8">high</text>
+<text class="lbl-s" x="481.5" y="338" text-anchor="middle">Flags most real sessions</text>
+<rect x="592.5" y="290" width="46" height="2" fill="#F85149"/>
+<text class="val" x="615.5" y="283.0" text-anchor="middle" font-size="14">0.0</text>
+<rect x="650.5" y="53.2" width="46" height="238.8" fill="#D8A32A" opacity=".85"/>
+<text class="val" x="673.5" y="44.2" text-anchor="middle" font-size="14">99.5</text>
+<text class="node" x="644.5" y="318" text-anchor="middle" fill="#8295A8">max</text>
+<text class="lbl-s" x="644.5" y="338" text-anchor="middle">Flags essentially everything</text>
+<line class="grid" x1="62" y1="292" x2="738" y2="292" stroke="#2B3A4A"/>
+</svg></div><div class="key"><span><i style="background:#F85149"></i>False accept rate &mdash; attacks missed</span><span><i style="background:#D8A32A"></i>False reject rate &mdash; genuine sessions flagged</span></div><p class="foot">Turning sensitivity up does not make the tool better, it moves the failure somewhere less visible. <b>low</b> misses two attacks in five. <b>high</b> and <b>max</b> bury the real ones under false alarms. Only <b>medium</b> keeps both costs low, which is why it is the default and why the other three ship documented rather than recommended.</p></figure>
     </div>
   </section>
 
