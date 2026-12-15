@@ -4,11 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HumanSeeker</title>
-<meta name="claude:search" content="Landing page for HumanSeeker, a behavioral biometrics tool that detects account takeover after the password has already passed. It explains how the system scores mouse dynamics, keystroke timing, click cadence and scroll behaviour against a learned baseline, and publishes its measured false accept and false reject rates alongside the attacks it cannot catch. Dark cinematic layout with heavy condensed display type and an animated keystroke rhythm field behind the hero.">
+<meta name="claude:search" content="Home page for HumanSeeker, behavioral biometrics that detect account takeover after the password has already passed. Shows the premise that credentials prove possession while behaviour proves identity, the measured false accept and false reject rates, and routes to how it works, use cases and about. Dark cinematic layout with heavy condensed display type over an animated keystroke trace field.">
 <script>
-/* Stop the browser restoring a previous scroll position on reload. Without this,
-   returning to the page lands wherever you last were, and the condensed display
-   font reflowing on load makes that offset land somewhere arbitrary. */
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 </script>
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -18,193 +15,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-/* Instrument-room dark. One cold cyan signal; low/med/high stay semantic.
-   Condensed caps display over a washed behavioural-trace field. Column 1180px. */
-:root{
-  --ink:#070B10;
-  --ink-2:#0C121A;
-  --surface:#111924;
-  --surface-2:#161F2C;
-  --line:#1E2936;
-  --line-2:#2B3A4A;
-  --text:#E2E9F1;
-  --muted:#8295A8;
-  --accent:#36C8D8;
-  --accent-deep:#0C5C68;
-  --low:#3FB950;
-  --med:#D8A32A;
-  --high:#F85149;
-  --display:"Oswald","Arial Narrow",system-ui,sans-serif;
-  --body:"Barlow","Segoe UI",system-ui,sans-serif;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{
-  background:var(--ink);color:var(--text);
-  font-family:var(--body);font-size:17px;line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-}
-.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-h1,h2,h3{margin:0;text-wrap:balance}
-
-.caps{
-  font-family:var(--display);text-transform:uppercase;
-  font-weight:700;letter-spacing:.005em;line-height:.93;
-}
-.eyebrow{
-  font-family:var(--display);font-size:13px;font-weight:500;
-  letter-spacing:.3em;text-transform:uppercase;color:var(--accent);
-}
-
-/* qualifier strip */
-.strip{
-  background:var(--ink-2);border-bottom:1px solid var(--line);
-  font-size:13.5px;color:var(--muted);
-}
-.strip .wrap{display:flex;gap:18px;align-items:center;height:38px}
-.strip .spacer{flex:1}
-@media(max-width:700px){.strip .r{display:none}}
-
-/* nav */
-header{background:var(--ink-2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
-.nav{display:flex;align-items:center;gap:34px;height:76px}
-.brand{display:flex;align-items:center;gap:11px}
-.brand .name{font-family:var(--display);font-size:25px;font-weight:600;letter-spacing:.012em}
-.nav .spacer{flex:1}
-.nav .navlink{font-size:15.5px;color:var(--muted)}
-.nav .navlink:hover{color:var(--text)}
-.demo{
-  background:#fff;color:#0A0F16;font-family:var(--display);font-weight:600;
-  text-transform:uppercase;letter-spacing:.055em;font-size:14.5px;
-  padding:13px 24px;
-}
-.demo:hover{background:var(--accent);color:#06222a}
-@media(max-width:900px){.nav .navlink{display:none}}
-
-/* hero */
-.hero{position:relative;overflow:hidden;background:var(--ink)}
-#field{position:absolute;inset:0;width:100%;height:100%;display:block}
-.scrim{
-  position:absolute;inset:0;
-  background:
-    linear-gradient(103deg, rgba(7,11,16,.97) 0%, rgba(7,11,16,.88) 42%, rgba(9,28,34,.62) 72%, rgba(10,38,45,.5) 100%),
-    linear-gradient(to bottom, rgba(7,11,16,.55) 0%, rgba(7,11,16,0) 26%, rgba(7,11,16,.9) 100%);
-}
-.hero .wrap{position:relative;padding:92px 28px 86px}
-.hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:58px;align-items:end}
-@media(max-width:1000px){.hero-grid{grid-template-columns:1fr;gap:40px;align-items:start}}
-h1{
-  font-family:var(--display);text-transform:uppercase;font-weight:700;
-  font-size:clamp(42px,7.4vw,92px);line-height:.9;letter-spacing:-.004em;
-  margin:22px 0 0;
-}
-.subhead{
-  font-family:var(--display);text-transform:uppercase;font-weight:600;
-  font-size:clamp(17px,2.3vw,27px);line-height:1.08;letter-spacing:.004em;
-  color:#93A6B8;margin:26px 0 0;max-width:19ch;
-}
-.hero-right p{font-size:18.5px;line-height:1.56;color:#B6C4D2;margin:0}
-.hero-right p strong{color:#fff;font-weight:600}
-.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:30px 0 0}
-.btn-solid{
-  background:#fff;color:#0A0F16;font-family:var(--display);font-weight:600;
-  text-transform:uppercase;letter-spacing:.055em;font-size:15px;padding:16px 26px;
-  display:inline-flex;align-items:center;gap:11px;
-}
-.btn-solid:hover{background:var(--accent);color:#06222a}
-.btn-ghost{display:inline-flex;align-items:center;gap:13px;font-size:15.5px;color:#B6C4D2}
-.btn-ghost .circ{
-  width:42px;height:42px;border-radius:50%;border:1px solid var(--line-2);
-  display:grid;place-items:center;flex:none;
-}
-.btn-ghost:hover{color:#fff}
-.btn-ghost:hover .circ{border-color:var(--accent)}
-
-/* hero status chip */
-.chip{
-  position:relative;display:inline-flex;align-items:center;gap:11px;
-  margin:0 0 4px;padding:7px 14px;border:1px solid var(--line-2);
-  background:rgba(12,18,26,.72);
-  font-family:var(--display);font-size:12.5px;letter-spacing:.17em;text-transform:uppercase;
-}
-.chip .lamp{width:8px;height:8px;border-radius:50%;background:var(--low);transition:background .4s ease}
-.chip .z{color:var(--muted);letter-spacing:.06em;font-variant-numeric:tabular-nums}
-
-/* sections */
-section{padding:104px 0;border-top:1px solid var(--line);scroll-margin-top:76px}
-h2{
-  font-family:var(--display);text-transform:uppercase;font-weight:700;
-  font-size:clamp(30px,4.4vw,56px);line-height:.94;letter-spacing:-.002em;
-  margin:20px 0 0;max-width:17ch;
-}
-.sec-lede{color:var(--muted);max-width:60ch;margin:24px 0 0;font-size:17.5px}
-
-/* premise pull */
-.pull{
-  margin:44px 0 0;padding:34px 0 34px 34px;border-left:3px solid var(--accent);
-  font-family:var(--display);text-transform:uppercase;font-weight:500;
-  font-size:clamp(20px,2.8vw,33px);line-height:1.08;letter-spacing:.004em;
-  max-width:24ch;color:#DCE6F0;
-}
-
-/* steps */
-.steps{display:grid;gap:1px;margin:48px 0 0;background:var(--line);border:1px solid var(--line)}
-.step{display:grid;grid-template-columns:72px 1fr;gap:24px;padding:28px 30px;background:var(--surface)}
-.step .n{font-family:var(--display);font-size:30px;font-weight:600;color:var(--accent-deep);line-height:1}
-.step h3{font-family:var(--display);text-transform:uppercase;font-size:19px;font-weight:600;letter-spacing:.022em}
-.step p{margin:9px 0 0;color:var(--muted);font-size:16px;max-width:66ch}
-.step code{font-family:ui-monospace,Consolas,monospace;font-size:14px;color:var(--accent);background:var(--surface-2);padding:1px 6px}
-@media(max-width:600px){.step{grid-template-columns:1fr;gap:10px}}
-
-/* tiles */
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:48px 0 0;background:var(--line);border:1px solid var(--line)}
-@media(max-width:800px){.tiles{grid-template-columns:repeat(2,1fr)}}
-.tile{background:var(--surface);padding:28px 24px}
-.tile .k{font-family:var(--display);font-size:12.5px;letter-spacing:.21em;text-transform:uppercase;color:var(--muted)}
-.tile .v{font-family:var(--display);font-size:clamp(40px,5vw,58px);font-weight:700;line-height:1;margin:12px 0 0;font-variant-numeric:tabular-nums}
-.tile .d{font-size:14.5px;color:var(--muted);margin:10px 0 0;line-height:1.45}
-
-/* table */
-.tablewrap{margin:44px 0 0;border:1px solid var(--line);overflow-x:auto;background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:580px}
-caption{
-  text-align:left;padding:18px 24px;border-bottom:1px solid var(--line);background:var(--surface-2);
-  font-family:var(--display);font-size:12.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);
-}
-th,td{text-align:left;padding:16px 24px;border-bottom:1px solid var(--line);font-size:16px}
-thead th{font-family:var(--display);font-size:12px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);font-weight:500}
-tbody tr:last-child td{border-bottom:0}
-td.num{text-align:right;font-family:var(--display);font-weight:500;font-variant-numeric:tabular-nums;font-size:19px}
-td .sub{display:block;color:var(--muted);font-size:14.5px;margin-top:3px;max-width:48ch;line-height:1.45}
-tr.key td{background:rgba(54,200,216,.055)}
-tr.key td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
-tr.out td{color:var(--muted)}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:11px;vertical-align:1px}
-
-/* notes */
-.notes{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:48px 0 0;background:var(--line);border:1px solid var(--line)}
-@media(max-width:760px){.notes{grid-template-columns:1fr}}
-.note{background:var(--surface);padding:28px 30px}
-.note h3{font-family:var(--display);text-transform:uppercase;font-size:17.5px;font-weight:600;letter-spacing:.022em;display:flex;align-items:center;gap:11px}
-.note p{margin:11px 0 0;color:var(--muted);font-size:15.5px;line-height:1.56}
-
-/* footer */
-footer{border-top:1px solid var(--line);padding:92px 0 76px;background:var(--ink-2)}
-.foot-meta{
-  display:flex;flex-wrap:wrap;gap:12px 32px;margin:56px 0 0;padding-top:30px;
-  border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);
-}
-.foot-meta .spacer{flex:1}
-.foot-meta .ul,.legal .ul{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
-.foot-meta .ul:hover,.legal .ul:hover{color:var(--accent)}
-.legal{margin:20px 0 0;max-width:86ch;font-size:13.5px;line-height:1.62;color:#5E7083}
-
-@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 
@@ -218,7 +29,7 @@ footer{border-top:1px solid var(--line);padding:92px 0 76px;background:var(--ink
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top">
+    <a class="brand" href="/">
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
         <rect x="3"  y="9"  width="3" height="8"  fill="#36C8D8"></rect>
         <rect x="9"  y="5"  width="3" height="16" fill="#36C8D8"></rect>
@@ -228,16 +39,16 @@ footer{border-top:1px solid var(--line);padding:92px 0 76px;background:var(--ink
       <span class="name">HumanSeeker</span>
     </a>
     <div class="spacer"></div>
-    <a class="navlink" href="#how">How it works</a>
-    <a class="navlink" href="#results">Results</a>
-    <a class="navlink" href="#limits">Limits</a>
-    <a class="navlink" href="#security">Security</a>
-    <a class="demo" href="https://github.com/AleksandreEzugbaia/HumanSeeker">Read the source</a>
+      <a class="navlink" href="index.html" aria-current="page">Home</a>
+      <a class="navlink" href="how-it-works.html">How it works</a>
+      <a class="navlink" href="use-cases.html">Use cases</a>
+      <a class="navlink" href="about.html">About</a>
+    <a class="demo" href="contact.html">Get in touch</a>
+    <button class="navtoggle" type="button" aria-expanded="false" aria-label="Menu">Menu</button>
   </div>
 </header>
 
 <main id="top">
-
   <div class="hero">
     <canvas id="field" aria-hidden="true"></canvas>
     <div class="scrim"></div>
@@ -260,13 +71,9 @@ footer{border-top:1px solid var(--line);padding:92px 0 76px;background:var(--ink
             the real account holder. <strong>It keeps checking after the login is over.</strong>
           </p>
           <div class="hero-cta">
-            <a class="btn-solid" href="#results">See the measured results &rarr;</a>
+            <a class="btn-solid" href="how-it-works.html">See how it works &rarr;</a>
             <a class="btn-ghost" href="#premise">
-              <span class="circ">
-                <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M8 2v11M3.5 9l4.5 4.5L12.5 9" fill="none" stroke="currentColor" stroke-width="1.6"></path>
-                </svg>
-              </span>
+              <span class="circ"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 9l4.5 4.5L12.5 9" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></span>
               Read the story
             </a>
           </div>
@@ -281,73 +88,23 @@ footer{border-top:1px solid var(--line);padding:92px 0 76px;background:var(--ink
       <h2>Credentials prove possession. Behaviour proves identity.</h2>
       <p class="pull">Even with the right password, an attacker does not type, move, click or scroll the way the real user does.</p>
       <p class="sec-lede">
-        Credential theft and session-token theft are the ordinary way into an account now, and both produce a
-        session that every front-door check waves through. Whatever happens next happens inside a trusted
+        Credential theft and session-token theft are the ordinary way into an account now, and both produce
+        a session that every front-door check waves through. Whatever happens next happens inside a trusted
         session, where almost nothing is still watching. HumanSeeker treats behavioural signature as a
         continuous soft factor that keeps asking the question the login already stopped asking.
       </p>
     </div>
   </section>
 
-  <section id="how">
-    <div class="wrap">
-      <p class="eyebrow">How it works</p>
-      <h2>Five stages, running on the session rather than the login.</h2>
-      <div class="steps">
-        <div class="step">
-          <div class="n">01</div>
-          <div>
-            <h3>Capture in the browser</h3>
-            <p>Mouse velocity, keystroke dwell and flight time, click patterns and scroll behaviour.
-            Key <em>content</em> is never recorded, only timing and a non-content key category.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="n">02</div>
-          <div>
-            <h3>Learn a baseline</h3>
-            <p>The first three sessions build a per-user profile using exponential moving averages, so the
-            profile keeps tracking the person as their habits drift over months.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="n">03</div>
-          <div>
-            <h3>Score the deviation</h3>
-            <p>Each new session is compared against that baseline across eight behavioural features,
-            normalised as z-scores.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="n">04</div>
-          <div>
-            <h3>Classify the risk</h3>
-            <p>A weighted multi-signal engine returns <code>low</code>, <code>medium</code> or
-            <code>high</code> with a confidence between 0 and 1.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="n">05</div>
-          <div>
-            <h3>Emit an event</h3>
-            <p>Every classification appends a JSON Lines record with an ISO-8601 UTC timestamp, ready for
-            Splunk, Elastic, Datadog or whatever pipeline you already run.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="results">
+  <section id="numbers">
     <div class="wrap">
       <p class="eyebrow">Measured, not asserted</p>
-      <h2>The numbers, including the inconvenient ones.</h2>
+      <h2>Published with the inconvenient numbers attached.</h2>
       <p class="sec-lede">
         60 users, 720 genuine sessions and 1,440 in-scope attack sessions, run through the real pipeline at
-        default sensitivity. Accuracy is deliberately not reported: attacks are rare, so a detector that flags
-        nothing scores about 99% accurate and catches nothing at all.
+        default sensitivity. Accuracy is deliberately not reported: attacks are rare, so a detector that
+        flags nothing scores about 99% accurate and catches nothing at all.
       </p>
-
       <div class="tiles">
         <div class="tile"><div class="k">FAR</div><div class="v">6.9%</div>
           <div class="d">Attack sessions scored low. Each one is a takeover nobody saw.</div></div>
@@ -358,275 +115,87 @@ footer{border-top:1px solid var(--line);padding:92px 0 76px;background:var(--ink
         <div class="tile"><div class="k">AUC</div><div class="v">0.986</div>
           <div class="d">How separable genuine and attack sessions are at all.</div></div>
       </div>
-
-      <div class="tablewrap">
-        <table>
-          <caption>Detection by attack class &middot; n = 360 each</caption>
-          <thead>
-            <tr><th scope="col">Attack</th><th scope="col" class="num">Detected</th><th scope="col" class="num">AUC</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><span class="dot" style="background:var(--low)"></span>Scripted bot, regular timing
-                <span class="sub">Machine-perfect intervals. Nothing human is that even.</span></td>
-              <td class="num">100.0%</td><td class="num">1.000</td>
-            </tr>
-            <tr>
-              <td><span class="dot" style="background:var(--low)"></span>Bot with randomised timing
-                <span class="sub">Jitter added to look human. The jitter has the wrong shape.</span></td>
-              <td class="num">100.0%</td><td class="num">1.000</td>
-            </tr>
-            <tr class="key">
-              <td><span class="dot" style="background:var(--low)"></span><strong>Impostor &mdash; a different real person with valid credentials</strong>
-                <span class="sub">The realistic account takeover, and the result this product exists to produce.</span></td>
-              <td class="num"><strong>96.1%</strong></td><td class="num">0.993</td>
-            </tr>
-            <tr>
-              <td><span class="dot" style="background:var(--med)"></span>Statistical mimic
-                <span class="sub">Copies the target&rsquo;s averages. Gets through about a quarter of the time.</span></td>
-              <td class="num">76.1%</td><td class="num">0.952</td>
-            </tr>
-            <tr class="out">
-              <td><span class="dot" style="background:var(--high)"></span>Session replay
-                <span class="sub">Out of scope by design. Excluded from the headline figures, reported in full below.</span></td>
-              <td class="num">0.0%</td><td class="num">0.313</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="limits">
-    <div class="wrap">
-      <p class="eyebrow">Limits</p>
-      <h2>What it does not catch, written down on purpose.</h2>
       <p class="sec-lede">
-        A security product that only publishes its wins is asking you to take the rest on faith.
-        These are the four things to weigh before trusting any number above.
+        Against an impostor &mdash; a different real person holding valid credentials, which is the realistic
+        account takeover &mdash; detection is <strong>96.1%</strong>. The full breakdown, including what gets
+        through, is on <a class="ul" href="how-it-works.html#results">the how it works page</a>.
       </p>
-      <div class="notes">
-        <div class="note">
-          <h3><span class="dot" style="background:var(--high)"></span>Replay is unsolvable here</h3>
-          <p>A replayed session is behaviourally identical to the real user, because it is the real
-          user&rsquo;s behaviour. No behaviour-only detector can separate them and this one does not.
-          That needs session binding, not a better classifier.</p>
-        </div>
-        <div class="note">
-          <h3><span class="dot" style="background:var(--med)"></span>A patient mimic gets through</h3>
-          <p>An attacker who studies the target&rsquo;s averages succeeds about 24% of the time. It mostly
-          fails because it copies the mean and not the variance. Matching someone&rsquo;s average typing
-          speed is easy; matching their inconsistency is not.</p>
-        </div>
-        <div class="note">
-          <h3><span class="dot" style="background:var(--muted)"></span>The sessions are synthetic</h3>
-          <p>Profiles are drawn from plausible distributions, not recorded from real people. Real behaviour
-          is messier and real performance will be worse. Treat these as an upper bound. Validating against
-          the CMU keystroke and Balabit mouse datasets is the next step.</p>
-        </div>
-        <div class="note">
-          <h3><span class="dot" style="background:var(--muted)"></span>Two sensitivity settings do not work</h3>
-          <p>Of the four shipped levels, <em>high</em> flags 58% of genuine sessions and <em>max</em> flags
-          essentially everything. That is not detection, it is an alarm that is always on. Nobody knew until
-          there was something to measure with.</p>
-        </div>
-      </div>
     </div>
   </section>
 
-  <section id="security">
+  <section id="explore">
     <div class="wrap">
-      <p class="eyebrow">Security and privacy</p>
-      <h2>A monitoring tool is only worth running if it is not the new problem.</h2>
-      <div class="notes">
-        <div class="note">
-          <h3>No keystroke content, ever</h3>
-          <p>Only timing and a non-content key category are recorded. The system can tell you how someone
-          types without ever learning what they typed. A design decision, not a setting.</p>
-        </div>
-        <div class="note">
-          <h3>Loopback only</h3>
-          <p>The server binds to 127.0.0.1 and the application makes no outbound network calls at all.
-          Deployable on an air-gapped machine.</p>
-        </div>
-        <div class="note">
-          <h3>Validated on every request</h3>
-          <p>Strict charset on identifiers, length caps, list-size caps and type checks. Rejections go to
-          their own log. Per-user rate limiting at 30 requests per 60 seconds.</p>
-        </div>
-        <div class="note">
-          <h3>Hardened responses</h3>
-          <p>Content-Security-Policy, X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy
-          and Cross-Origin-Opener-Policy on every response.</p>
-        </div>
+      <p class="eyebrow">Where to go next</p>
+      <h2>Three ways into the detail.</h2>
+      <div class="cards">
+        <a class="card" href="how-it-works.html">
+          <span class="k">01 &mdash; Mechanism</span>
+          <h3>How it works</h3>
+          <p>The five stages from browser capture to SIEM event, the eight behavioural features, and the
+          complete detection results including the attacks that defeat it.</p>
+          <span class="go">Read the pipeline &rarr;</span>
+        </a>
+        <a class="card" href="use-cases.html">
+          <span class="k">02 &mdash; Application</span>
+          <h3>Use cases</h3>
+          <p>The four attack patterns this is built to catch, and an explicit list of the threats it does
+          not address along with the control that actually handles each one.</p>
+          <span class="go">See the scenarios &rarr;</span>
+        </a>
+        <a class="card" href="about.html">
+          <span class="k">03 &mdash; Position</span>
+          <h3>About the project</h3>
+          <p>Why it exists, why the failures are published alongside the wins, and the privacy decisions
+          that were made before any of the detection was written.</p>
+          <span class="go">Read the thinking &rarr;</span>
+        </a>
       </div>
     </div>
   </section>
-
 </main>
 
 <footer>
   <div class="wrap">
-    <p class="eyebrow">Open source, MIT</p>
-    <h2>Read the code, run the evaluation, disagree with the numbers.</h2>
-    <p class="sec-lede">
-      The detection pipeline, the threat model and the full evaluation methodology are public.
-      Every figure on this page reproduces with one command.
-    </p>
-    <div class="hero-cta">
-      <a class="btn-solid" href="https://github.com/AleksandreEzugbaia/HumanSeeker">View on GitHub &rarr;</a>
+    <div class="fgrid">
+      <div class="fcol">
+        <h4>HumanSeeker</h4>
+        <p class="blurb">Behavioral biometrics for account takeover detection. It keeps checking
+        who is driving the session after the password has already been accepted.</p>
+      </div>
+      <div class="fcol">
+        <h4>Site</h4>
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="use-cases.html">Use cases</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Get in touch</a>
+      </div>
+      <div class="fcol">
+        <h4>Project</h4>
+        <a href="https://github.com/AleksandreEzugbaia/HumanSeeker">Source on GitHub</a>
+        <a href="https://github.com/AleksandreEzugbaia/HumanSeeker/blob/master/EVALUATION.md">Evaluation</a>
+        <a href="https://github.com/AleksandreEzugbaia/HumanSeeker/blob/master/THREAT_MODEL.md">Threat model</a>
+        <a href="https://github.com/AleksandreEzugbaia/HumanSeeker/blob/master/SECURITY.md">Disclosure policy</a>
+        <a href="https://github.com/AleksandreEzugbaia/HumanSeeker/blob/master/LICENSE">MIT License</a>
+      </div>
     </div>
     <div class="foot-meta">
       <span>&copy; 2026 Aleksandre Ezugbaia</span>
       <span class="spacer"></span>
-      <span>Source released under the <a class="ul" href="https://github.com/AleksandreEzugbaia/HumanSeeker/blob/master/LICENSE">MIT License</a></span>
+      <span><a class="ul" href="mailto:contact@humanseeker.io">contact@humanseeker.io</a></span>
     </div>
     <p class="legal">
-      This site sets no cookies, runs no analytics and collects no data about you. It is a single static
-      page served from GitHub Pages. HumanSeeker itself stores behavioural data only on the machine it runs
-      on and makes no outbound network calls.
+      This site sets no cookies, runs no analytics and collects no data about you. It is a set of static
+      pages served from GitHub Pages. HumanSeeker itself stores behavioural data only on the machine it
+      runs on and makes no outbound network calls.
       Detection figures published here come from the evaluation described in
-      <a class="ul" href="https://github.com/AleksandreEzugbaia/HumanSeeker/blob/master/EVALUATION.md">EVALUATION.md</a>,
-      measured against synthetic sessions. They are an upper bound on performance, not a warranty of
-      results in production. The software is provided as is, without warranty of any kind.
+      <a class="ul" href="https://github.com/AleksandreEzugbaia/HumanSeeker/blob/master/EVALUATION.md">EVALUATION.md</a>, measured against synthetic
+      sessions. They are an upper bound on performance, not a warranty of results in production.
+      The software is provided as is, without warranty of any kind.
     </p>
   </div>
 </footer>
 
-<script>
-/* In-page links scroll without writing a #hash into the address bar. Otherwise one
-   click leaves the hash there and every later reload reopens at that section. A hash
-   someone arrives with still works, so shared section links are unaffected. */
-(function(){
-  var smooth = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  document.addEventListener('click', function(e){
-    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
-    if(!a) return;
-    var id = a.getAttribute('href').slice(1);
-    if(!id) return;
-    var el = document.getElementById(id);
-    if(!el) return;
-    e.preventDefault();
-    var behavior = smooth ? 'smooth' : 'auto';
-    if(id === 'top') window.scrollTo({ top:0, behavior:behavior });
-    else el.scrollIntoView({ behavior:behavior, block:'start' });
-  });
-})();
-
-(function(){
-  var cv = document.getElementById('field');
-  if(!cv) return;
-  var ctx = cv.getContext('2d');
-  var lamp = document.getElementById('lamp');
-  var verdict = document.getElementById('verdict');
-  var zOut = document.getElementById('z');
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function rng(s){ return function(){ s = (s*1664525 + 1013904223) % 4294967296; return s/4294967296; }; }
-  var COL = { low:'#3FB950', med:'#D8A32A', high:'#F85149', base:'#1C3A44' };
-  var lanes = [], W = 0, H = 0, span = 0;
-  var LANES = 7;
-
-  function build(){
-    lanes = []; span = 0;
-    for(var L=0; L<LANES; L++){
-      var r = rng(70913 + L*4871);
-      var row = [], x = r()*120;
-      while(x < 2600){
-        var d = 7 + r()*4;
-        var at = x / 2600;
-        var drift = at < .46 ? 0 : Math.min(1, (at-.46)/.42);
-        row.push({ x:x, d:d, s:Math.max(3, d + drift*(r()*10-2)), drift:drift });
-        x += d + 15 + r()*16 + drift*r()*22;
-      }
-      lanes.push(row);
-      if(x > span) span = x;
-    }
-  }
-
-  function colFor(d){ return d < .24 ? COL.low : d < .62 ? COL.med : COL.high; }
-
-  function resize(){
-    var dpr = Math.min(window.devicePixelRatio||1, 2);
-    W = cv.clientWidth; H = cv.clientHeight;
-    if(!W || !H) return;
-    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-  }
-
-  function draw(p){
-    if(!W || !H) return 0;
-    ctx.clearRect(0,0,W,H);
-    var scale = W / span * 1.06;
-    var gap = H / (LANES + 1);
-    var head = W * p;
-    var maxD = 0, bh = Math.max(7, gap*0.30);
-
-    for(var L=0; L<LANES; L++){
-      var y = gap*(L+1);
-      var row = lanes[L];
-      var fade = 0.30 + 0.62*(1 - Math.abs(L - (LANES-1)/2)/((LANES-1)/2));
-      for(var i=0;i<row.length;i++){
-        var k = row[i], px = k.x*scale;
-        if(px > W) break;
-        if(px <= head){
-          ctx.globalAlpha = fade*0.92;
-          ctx.fillStyle = colFor(k.drift);
-          ctx.fillRect(px, y-bh/2, Math.max(2,k.s*scale), bh);
-          if(k.drift > maxD) maxD = k.drift;
-        } else {
-          ctx.globalAlpha = fade*0.34;
-          ctx.fillStyle = COL.base;
-          ctx.fillRect(px, y-bh/2, Math.max(2,k.d*scale), bh);
-        }
-      }
-    }
-    ctx.globalAlpha = 1;
-
-    if(p < 1){
-      var g = ctx.createLinearGradient(head-70,0,head,0);
-      g.addColorStop(0,'rgba(54,200,216,0)');
-      g.addColorStop(1,'rgba(54,200,216,.42)');
-      ctx.fillStyle = g; ctx.fillRect(head-70,0,70,H);
-      ctx.fillStyle = 'rgba(54,200,216,.55)'; ctx.fillRect(head,0,1,H);
-    }
-    return maxD;
-  }
-
-  function status(d){
-    zOut.textContent = (d*3.6).toFixed(2);
-    var label = d < .24 ? 'Low risk' : d < .62 ? 'Medium risk' : 'High risk';
-    if(verdict.textContent !== label){
-      verdict.textContent = label;
-      lamp.style.background = colFor(d);
-    }
-  }
-
-  var t0 = null, RUN = 7200, HOLD = 2600;
-  function frame(ts){
-    if(t0 === null) t0 = ts;
-    var t = (ts - t0) % (RUN + HOLD);
-    status(draw(t < RUN ? t/RUN : 1));
-    requestAnimationFrame(frame);
-  }
-
-  function boot(){
-    resize(); build();
-    // The display font reflows the page when it arrives. Unless the visitor
-    // asked for a specific section by hash, put them back at the top.
-    if(!location.hash) window.scrollTo(0,0);
-    if(reduce) status(draw(1)); else requestAnimationFrame(frame);
-  }
-
-  var rt;
-  window.addEventListener('resize', function(){
-    clearTimeout(rt);
-    rt = setTimeout(function(){ resize(); if(reduce) status(draw(1)); }, 150);
-  });
-
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(boot); else boot();
-})();
-</script>
-
+<script src="/site.js"></script>
 </body>
 </html>

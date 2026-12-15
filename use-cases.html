@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use cases | HumanSeeker</title>
+<meta name="claude:search" content="The four attack patterns HumanSeeker is designed to detect: credential-based account takeover, session token theft that bypasses multi-factor authentication, insider abuse on a shared workstation, and automated bot activity. Also lists explicitly the threats it does not address and names the security control that handles each one instead.">
+<script>
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#070B10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<div class="strip">
+  <div class="wrap">
+    <span>For security teams defending sessions that are already logged in</span>
+    <span class="spacer"></span>
+    <span class="r">Open source, MIT licensed</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="3"  y="9"  width="3" height="8"  fill="#36C8D8"></rect>
+        <rect x="9"  y="5"  width="3" height="16" fill="#36C8D8"></rect>
+        <rect x="15" y="11" width="3" height="4"  fill="#F85149"></rect>
+        <rect x="21" y="8"  width="3" height="10" fill="#1E2936"></rect>
+      </svg>
+      <span class="name">HumanSeeker</span>
+    </a>
+    <div class="spacer"></div>
+      <a class="navlink" href="index.html">Home</a>
+      <a class="navlink" href="how-it-works.html">How it works</a>
+      <a class="navlink" href="use-cases.html" aria-current="page">Use cases</a>
+      <a class="navlink" href="about.html">About</a>
+    <a class="demo" href="contact.html">Get in touch</a>
+    <button class="navtoggle" type="button" aria-expanded="false" aria-label="Menu">Menu</button>
+  </div>
+</header>
+
+<div class="phead">
+  <div class="wrap">
+    <p class="eyebrow">Use cases</p>
+    <h1>Four attacks that all start with a login nobody can fault.</h1>
+    <p class="lede">Each one produces a session your authentication layer has already approved. What separates them from the real user is not the credential, it is the behaviour.</p>
+  </div>
+</div>
+
+<main id="top">
+  <section id="cases">
+    <div class="wrap">
+      <div class="case">
+        <div class="tag">T1</div>
+        <div>
+          <h3>Credential-based account takeover</h3>
+          <p class="body">An attacker acquires working credentials through phishing, credential stuffing or
+          a leak dump, and simply logs in. Nothing about the authentication event looks wrong, because
+          nothing about it is wrong. This is the most common modern attack class: valid-credential abuse.</p>
+          <p class="catch"><b>What HumanSeeker sees.</b> Keystroke timing, mouse dynamics, click cadence and
+          scroll pattern are individually distinctive. The credential matches; the hands do not.</p>
+        </div>
+      </div>
+
+      <div class="case">
+        <div class="tag">T2</div>
+        <div>
+          <h3>Session token theft and MFA bypass</h3>
+          <p class="body">An attacker steals a post-authentication session token through a phishing kit,
+          infostealer malware or a man-in-the-middle. Because the token is already valid, multi-factor
+          never re-triggers. Stealing the session instead of the password is now standard practice in
+          commodity phishing kits precisely because it steps around MFA entirely.</p>
+          <p class="catch"><b>What HumanSeeker sees.</b> Behavioural signature acts as a continuous soft
+          factor that keeps evaluating after the front-door check has passed and stopped looking.</p>
+        </div>
+      </div>
+
+      <div class="case">
+        <div class="tag">T3</div>
+        <div>
+          <h3>Insider abuse on a shared workstation</h3>
+          <p class="body">A second person sits down at a machine that is already authenticated. No
+          credential is involved at all, so there is no authentication event to inspect and nothing for
+          access control to refuse.</p>
+          <p class="catch"><b>What HumanSeeker sees.</b> The deviation from the registered user&rsquo;s
+          baseline, without forcing anybody to re-authenticate to prove a negative.</p>
+        </div>
+      </div>
+
+      <div class="case">
+        <div class="tag">T4</div>
+        <div>
+          <h3>Automated abuse that imitates a person</h3>
+          <p class="body">Scripted tools and commodity automation drive a session with unnaturally low
+          timing variance, uniform mouse velocity and geometrically perfect paths. Adding random jitter is
+          the usual countermeasure and it does not help much, because the randomness has the wrong
+          distribution.</p>
+          <p class="catch"><b>What HumanSeeker sees.</b> Variance and curvature features catch both the
+          regular and the jittered variants. Measured detection on both: <b>100%</b>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="not">
+    <div class="wrap">
+      <p class="eyebrow">Out of scope</p>
+      <h2>What this is not for, and what to use instead.</h2>
+      <p class="sec-lede">
+        Behavioural biometrics is one layer. Deploying it against a threat it structurally cannot see is
+        worse than not deploying it, because it buys false confidence. These belong to other controls.
+      </p>
+      <div class="tablewrap">
+        <table>
+          <caption>Threats HumanSeeker does not address</caption>
+          <thead><tr><th scope="col">Threat</th><th scope="col">Why not</th><th scope="col">Use instead</th></tr></thead>
+          <tbody>
+            <tr><td>Initial credential theft</td><td>Detection begins after login</td><td>Email security, awareness training, FIDO2</td></tr>
+            <tr><td>Malware on the endpoint</td><td>Privileged malware can tamper with the telemetry</td><td>EDR, antivirus, application allowlisting</td></tr>
+            <tr><td>Network-level attacks</td><td>Out of scope for a behavioural layer</td><td>TLS, certificate pinning, segmentation</td></tr>
+            <tr><td>Application vulnerabilities</td><td>Behaviour is not a substitute for AppSec</td><td>SAST, DAST, secure SDLC</td></tr>
+            <tr><td>Session replay</td><td>Replayed behaviour is the user&rsquo;s own behaviour</td><td>Session nonces, timestamp binding</td></tr>
+            <tr><td>Fully privileged insider</td><td>Such an actor can disable the agent</td><td>Privileged access management, separation of duty</td></tr>
+            <tr><td>Ransomware payload execution</td><td>Post-execution detection is the wrong layer</td><td>Backups, EDR, segmentation</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sec-lede">
+        The complete analysis, including trust boundaries and assumptions, is in the
+        <a class="ul" href="https://github.com/AleksandreEzugbaia/HumanSeeker/blob/master/THREAT_MODEL.md">threat model</a>.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fcol">
+        <h4>HumanSeeker</h4>
+        <p class="blurb">Behavioral biometrics for account takeover detection. It keeps checking
+        who is driving the session after the password has already been accepted.</p>
+      </div>
+      <div class="fcol">
+        <h4>Site</h4>
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="use-cases.html">Use cases</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Get in touch</a>
+      </div>
+      <div class="fcol">
+        <h4>Project</h4>
+        <a href="https://github.com/AleksandreEzugbaia/HumanSeeker">Source on GitHub</a>
+        <a href="https://github.com/AleksandreEzugbaia/HumanSeeker/blob/master/EVALUATION.md">Evaluation</a>
+        <a href="https://github.com/AleksandreEzugbaia/HumanSeeker/blob/master/THREAT_MODEL.md">Threat model</a>
+        <a href="https://github.com/AleksandreEzugbaia/HumanSeeker/blob/master/SECURITY.md">Disclosure policy</a>
+        <a href="https://github.com/AleksandreEzugbaia/HumanSeeker/blob/master/LICENSE">MIT License</a>
+      </div>
+    </div>
+    <div class="foot-meta">
+      <span>&copy; 2026 Aleksandre Ezugbaia</span>
+      <span class="spacer"></span>
+      <span><a class="ul" href="mailto:contact@humanseeker.io">contact@humanseeker.io</a></span>
+    </div>
+    <p class="legal">
+      This site sets no cookies, runs no analytics and collects no data about you. It is a set of static
+      pages served from GitHub Pages. HumanSeeker itself stores behavioural data only on the machine it
+      runs on and makes no outbound network calls.
+      Detection figures published here come from the evaluation described in
+      <a class="ul" href="https://github.com/AleksandreEzugbaia/HumanSeeker/blob/master/EVALUATION.md">EVALUATION.md</a>, measured against synthetic
+      sessions. They are an upper bound on performance, not a warranty of results in production.
+      The software is provided as is, without warranty of any kind.
+    </p>
+  </div>
+</footer>
+
+<script src="/site.js"></script>
+</body>
+</html>
